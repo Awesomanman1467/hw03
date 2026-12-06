@@ -1,9 +1,9 @@
 # Assignment 03: GitHub Process and the Composite Pattern
 
 **Group Members:** (name - x500)
- * (Member 1)
- * (Member 2)
- * (Member 3)
+
+* Sankar Subramaniyan - subra317
+* working solo on this hmwrk
 
 ## Goal
 
@@ -18,12 +18,13 @@ The goal of this lab is to practice following the GitHub Flow process described 
 
 ## What's in Assignment 03
 
-- `ModelPart.java`: The node that represents the composite pattern in CAD software.
-- `Program.java`: The program that runs a simple program that outputs Model Parts in a hierarchy.
+* `ModelPart.java`: The node that represents the composite pattern in CAD software.
+* `Program.java`: The program that runs a simple program that outputs Model Parts in a hierarchy.
 
 ## Overview
 
 In this assignment, we will learn about working with hierarchical models, useful for many computer aided design (CAD) applications.  For example, imagine you wanted to use a computer to design a jet engine, which is made up of many parts within parts within parts (see Figure 1).  Inside the program it must keep track of this hierarchy and we must be able to access the different parts.  Hierarchical structures allow us to work on smaller parts of the complicated model and aggregate them into a bigger model.
+
 
 
 <img src="images/engine.png">
@@ -38,23 +39,30 @@ For our assignment, we are investigating a simpler problem: “How to model the 
 
 We are defining the hierarchy as follows for this assignment:
 
-__Airplane Hierarchy__
+**Airplane Hierarchy**
+
 * Airplane
+
   * Fuselage
+
     * Cockpit
     * Cabin
   * Wings
+
     * Left Wing
+
       * Engine 1
       * Engine 2
       * Flaps
       * Aileron
     * Right Wing
+
       * Engine 1
       * Engine 2
       * Flaps
       * Aileron
   * Tail
+
     * Tailplane
     * Elevator
     * Rudder
@@ -62,7 +70,7 @@ __Airplane Hierarchy__
 
 This assignment is divided into two parts as described below.  Each part builds on top of the other.
 
-### 1. Application Information
+### 1\. Application Information
 
 The program, implemented in `Program.java` builds the airplane hierarchy using the `ModelPart` class where a `ModelPart` can have other child `ModelParts` (i.e. the Composite Pattern).  Parts can also have properties.  Study `Program.java` and make sure you understand what is going on.  Here is an example of building the airplane hierarchy from `Program.java`:
 
@@ -87,7 +95,7 @@ tail.addChild(new ModelPart("Rudder"));
 tail.addChild(new ModelPart("Fin"));
 ```
 
-### 2. Getting Started
+### 2\. Getting Started
 
 **Clone**
 
@@ -103,7 +111,7 @@ cd hw03
 Build the repository by compiling all the java files to class files:
 
 ```
-javac *.java
+javac \*.java
 ```
 
 **Run**
@@ -114,7 +122,7 @@ Run the program:
 java Program
 ```
 
-### 3. GitHub Flow Process
+### 3\. GitHub Flow Process
 
 For this assignment, you will need to follow the GitHub Flow Process.  You will be graded on both the completion of the project (submitting your correct code through GitHub) and for following the process correctly.  Together, you are required to follow the [GitHub Flow Process](https://docs.github.com/en/get-started/using-github/github-flow) to complete the assignment, which is described below:
 
@@ -127,30 +135,30 @@ For this assignment, you will need to follow the GitHub Flow Process.  You will 
 7. **Merge the Pull Request**
 8. **Delete the Branch**
 
-### 4. Practice: GitHub Flow
+### 4\. Practice: GitHub Flow
 
 Let's follow this process to add your name to the `README.md`.
 
-#### 1. Log an Issue
+#### 1\. Log an Issue
 
 Create an issue on the GitHub repository for Assignment 02 for adding our names and x500 to the `README.md`.  Let's name the issue `Add names to README.md`.  Give the issue a description based on the details above.  This way you we will know who worked together.
 
-#### 2. Assign the Issue
+#### 2\. Assign the Issue
 
 Assign the issue to a person (it could be yourself).
 
-#### 3. Create a Branch
+#### 3\. Create a Branch
 
 On one machine, create a branch from `main` to fix the issue.  The following command creates a branch and checks it out:
 
 ```
-git checkout -b add_names
+git checkout -b add\_names
 ```
 
 You can see that you are now in a different branch with the following commands:
 
 ```
-# See the branches - it should show that you are in the **add_names**
+# See the branches - it should show that you are in the \*\*add\_names\*\*
 git branch
 
 # See the current file status - everything should be Unmodified
@@ -162,7 +170,7 @@ git log
 
 As a group, you will make changes and fix the issue on this branch.
 
-#### 4. Make Changes
+#### 4\. Make Changes
 
 Now that you are in a separate branch, you should fix the issue together on your local repository.  You will need to add and commit these issues through `git`:
 
@@ -174,13 +182,13 @@ git add README.md
 git commit -m "Updated README.md with names."
 ```
 
-#### 5. Create a Pull Request
+#### 5\. Create a Pull Request
 
 After making these changes, we will need to commit, push to GitHub, and create a pull request.  Let's start by seeing the status:
 
 ```
 % git status
-On branch add_names
+On branch add\_names
 
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
@@ -193,7 +201,7 @@ The **modified** state means that there are changes in these files that need to 
 ```
 % git add .
 % git status
-On branch add_names
+On branch add\_names
 
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
@@ -210,25 +218,25 @@ Now we are ready to push to GitHub:
 
 ```
 # git push <remote> <branch>
-git push origin add_names
+git push origin add\_names
 ```
 
 Navigate to GitHub and verify that the branch exists.  Now we will create a pull request.
 
-* Navigate to your `add_names` branch and click "Contribute -> Open Pull Request".
+* Navigate to your `add\_names` branch and click "Contribute -> Open Pull Request".
 * Create a title and description.
 * In the description [link the pull request](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) to the issue you opened earlier by writing `fixes #2` (assuming the issue you logged was issue number 2).
 * Open the pull request.
 * Assign to the other group members as the reviewers (if you are working with others).  (GitHub allows you to enforce reviews on pull requests.  See how to configure [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-pull-request-reviews-before-merging) for more details.)
 
-#### 6. Address Review Comments
+#### 6\. Address Review Comments
 
 The reviewer should now look at the changes in the the pull request.  There are two options:
 
-  * __Suggest Changes__ - Reviewers can and should suggest changes in a pull request.  This is where most interaction takes place in the modern workflow.  It also enables mentorship and high-quality code.  It is good to suggest changes here.
-  * __Approve Pull Request__ - If everything looks good, the approver(s) can approve the pull request and mark it as ready to be merged.
+* **Suggest Changes** - Reviewers can and should suggest changes in a pull request.  This is where most interaction takes place in the modern workflow.  It also enables mentorship and high-quality code.  It is good to suggest changes here.
+* **Approve Pull Request** - If everything looks good, the approver(s) can approve the pull request and mark it as ready to be merged.
 
-#### 7. Merge the Pull Request
+#### 7\. Merge the Pull Request
 
 Merge the pull request!  This will push your changes into the main branch.  Now we need to update our local main branch and prepare for the next fix.  On your local system you can get the latest:
 
@@ -252,21 +260,20 @@ As a group, you are to implement the `ModelPart.java` class so that the program 
 ### Implementing the ModelPart.java class
 
 Inside ModelPart.java there are 8 methods that need to be implemented:
-    
-   1. ModelPart(String name);
-   2. void setName(String name);
-   3. String getName();
-   4. void addChild(ModelPart part);
-   5. ModelPart getPart(String partName);
-   6. String toJSON();
-   7. String getPropertyValue(String key);
-   8. void addProperty(String key, String val);
 
+1. ModelPart(String name);
+2. void setName(String name);
+3. String getName();
+4. void addChild(ModelPart part);
+5. ModelPart getPart(String partName);
+6. String toJSON();
+7. String getPropertyValue(String key);
+8. void addProperty(String key, String val);
 * There is a description of each method inside ModelPart.java.  This will detail what each method should do.
 * The implementation will be inside ModelPart.java where each method is simply skeleton code.
 * The methods 1-8 are generally ordered by increasing complexity.
-* To add quotes around a String within a String for JSON formatting, you can use the escape character `"\""` (e.g. `String str = "String with \"quotes\"";`).
-* Below, in the example output, it shows what the JSON should look like.  Here is a reference link for understanding the useful JSON format: https://www.w3schools.com/whatis/whatis_json.asp
+* To add quotes around a String within a String for JSON formatting, you can use the escape character `"\\""` (e.g. `String str = "String with \\"quotes\\"";`).
+* Below, in the example output, it shows what the JSON should look like.  Here is a reference link for understanding the useful JSON format: https://www.w3schools.com/whatis/whatis\_json.asp
 * To understand what to implement, be sure to look through each method in the `ModelPart.java`.
 
 ### Expected Output
@@ -294,14 +301,14 @@ Airplane
       Elevator
       Rudder
       Fin
-{"name":"Airplane","children":[{"name":"Fuselage","children":[{"name":"Cockpit","width":"15","length":"15"},{"name":"Cabin","windows":"25","seats":"250"}]},{"name":"Wings","children":[{"name":"LeftWing","children":[{"name":"Engine 1"},{"name":"Engine 2"},{"name":"Flaps"},{"name":"Aileron"}]},{"name":"RightWing","children":[{"name":"Engine 1"},{"name":"Engine 2"},{"name":"Flaps"},{"name":"Aileron"}]}]},{"name":"Tail","children":[{"name":"Tailplane"},{"name":"Elevator"},{"name":"Rudder"},{"name":"Fin"}]}]}
+{"name":"Airplane","children":\[{"name":"Fuselage","children":\[{"name":"Cockpit","width":"15","length":"15"},{"name":"Cabin","windows":"25","seats":"250"}]},{"name":"Wings","children":\[{"name":"LeftWing","children":\[{"name":"Engine 1"},{"name":"Engine 2"},{"name":"Flaps"},{"name":"Aileron"}]},{"name":"RightWing","children":\[{"name":"Engine 1"},{"name":"Engine 2"},{"name":"Flaps"},{"name":"Aileron"}]}]},{"name":"Tail","children":\[{"name":"Tailplane"},{"name":"Elevator"},{"name":"Rudder"},{"name":"Fin"}]}]}
 
 LeftWing
    Engine 1
    Engine 2
    Flaps
    Aileron
-{"name":"LeftWing","children":[{"name":"Engine 1"},{"name":"Engine 2"},{"name":"Flaps"},{"name":"Aileron"}]}
+{"name":"LeftWing","children":\[{"name":"Engine 1"},{"name":"Engine 2"},{"name":"Flaps"},{"name":"Aileron"}]}
 
 Cabin
 {"name":"Cabin","windows":"25","seats":"250"}
@@ -311,14 +318,15 @@ Tail
    Elevator
    Rudder
    Fin
-{"name":"Tail","children":[{"name":"Tailplane"},{"name":"Elevator"},{"name":"Rudder"},{"name":"Fin"}]}
+{"name":"Tail","children":\[{"name":"Tailplane"},{"name":"Elevator"},{"name":"Rudder"},{"name":"Fin"}]}
 ```
 
 If the methods in the `ModelPart` class are implemented correctly, and the `Program` gives the output above, you have completed the assignment.
 
 ## Assignment Checklist
 
-- [ ] All group members are listed in the `README.md`
-- [ ] The GitHub Flow Process was followed by each group member for changes.
-- [ ] The program output looks like the output displayed above.
-- [ ] There should be multiple pull requests that have been merged into the `main` branch.
+* \[ ] All group members are listed in the `README.md`
+* \[ ] The GitHub Flow Process was followed by each group member for changes.
+* \[ ] The program output looks like the output displayed above.
+* \[ ] There should be multiple pull requests that have been merged into the `main` branch.
+
