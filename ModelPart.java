@@ -1,10 +1,11 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 public class ModelPart {
 private String name;
 private ArrayList<ModelPart> children = new ArrayList<ModelPart>();
-private HashMap<String, String> properties = new HashMap<String, String>();
+private HashMap<String, String> properties = new LinkedHashMap<String, String>();
 
 public ModelPart(String name) {
 this.name = name;
@@ -32,28 +33,26 @@ return null;
 }
 
 public String toJSON() {
-// TODO: Return a string in JSON format, which looks like the following:
-//       {"name": "<part name>", "<prop1 key>": "<prop1 value>"", "<prop2 key>": "<prop2 value>", "children": [{...},{...},...]}
-//       * You will need to concatonate the string together and return it.
-//       * You will need to loop through the properties and add it to the string
-//       * You will need to loop through the children and call toJSON for each child to get these values.
-//         (This is the composite pattern)
-//       * The name is done for you.
+String json = "{\"name\":\"" + getName() + "\"";
 
-String json = "{\"name\": \"" + getName() + "\"";
-
-// TODO: add properties
-
-if (children.size() > 0) {
-json += ", \"children\":[";
-
-// TODO: add children
-
-json += "]";
-
+for (String key : properties.keySet()) {
+json += ",\"" + key + "\":\"" + properties.get(key) + "\"";
 }
 
-json += "]}";
+if (children.size() > 0) {
+json += ",\"children\":[";
+
+for (int i = 0; i < children.size(); i++) {
+if (i > 0) {
+json += ",";
+}
+json += children.get(i).toJSON();
+}
+
+json += "]";
+}
+
+json += "}";
 
 return json;
 }
