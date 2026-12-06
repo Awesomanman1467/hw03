@@ -4,6 +4,7 @@ import java.util.HashMap;
 public class ModelPart {
 private String name;
 private ArrayList<ModelPart> children = new ArrayList<ModelPart>();
+private HashMap<String, String> properties = new HashMap<String, String>();
 
 public ModelPart(String name) {
 this.name = name;
@@ -58,12 +59,14 @@ return json;
 }
 
 String getPropertyValue(String key) {
-// TODO: Lookup property value.  Return an empty string if it isn't found.
+if (properties.containsKey(key)) {
+return properties.get(key);
+}
 return "";
 }
 
 void addProperty(String key, String val) {
-// TODO: Add property to properties
+properties.put(key, val);
 }
 
 public ArrayList<ModelPart> getChildren() {
