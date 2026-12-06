@@ -18,13 +18,16 @@ return name;
 }
 
 public void addChild(ModelPart part) {
-// TODO: Add the child to a list of ModelPart children
+children.add(part);
 }
 
 public ModelPart getPart(String name) {
-// TODO: Search through the children and return the part that
-//       matches the part name.  If it is not found, return null
-return new ModelPart("");
+for (ModelPart child : children) {
+if (child.getName().equals(name)) {
+return child;
+}
+}
+return null;
 }
 
 public String toJSON() {
